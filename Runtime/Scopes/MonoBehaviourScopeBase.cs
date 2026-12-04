@@ -82,6 +82,12 @@ namespace TanitakaTech.NestedDIContainer.Unity.Runtime.Core
             return instance;
         }
         
+        /// <summary>Creates the local container for this scope and its supplied parent.</summary>
+        protected virtual ScopeContainer CreateScopeContainer(ScopeContainer parentScopeContainer)
+        {
+            return new ScopeContainer(this, parentScopeContainer);
+        }
+
         internal void ConstructScope(ScopeId scopeId, ScopeContainer parentScopeContainer, object config = null, IExtendScope optionExtendScope = null)
         {
             bool isAlreadyConstructed = ScopeContainer != null;
@@ -91,7 +97,7 @@ namespace TanitakaTech.NestedDIContainer.Unity.Runtime.Core
             }
 
             ScopeId = scopeId;
-            ScopeContainer = new ScopeContainer(this, parentScopeContainer);
+            ScopeContainer = CreateScopeContainer(parentScopeContainer);
 
             var cancellationTokenOnDestroy = this.GetCancellationTokenOnDestroy();
             var childBinder = new DependencyBinder(ScopeContainer, cancellationTokenOnDestroy);
