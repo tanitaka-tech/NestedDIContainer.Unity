@@ -101,7 +101,6 @@ namespace TanitakaTech.NestedDIContainer.Unity.Runtime.Core
             }
             foreach (var extendScope in _extendScopes)
             {
-                ScopeContainer.Inject(extendScope);
                 childBinder.ExtendScope(extendScope);
             }
 
